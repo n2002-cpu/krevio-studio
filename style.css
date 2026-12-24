@@ -190,11 +190,21 @@ body {
 }
 
 .jury-pill {
-  padding: 4px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   color: var(--ink-muted);
   border: 1.5px solid #e2ca84;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.jury-pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .jury-pill.active {

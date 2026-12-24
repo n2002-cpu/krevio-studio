@@ -73,9 +73,64 @@ const state = {
 };
 
 const juryResult = {
-  krevi: null, // { state, snapshotDataUrl }
-  lumi: null,  // { state, snapshotDataUrl }
+  krevi: null, // { state, snapshotDataUrl, img }
+  lumi: null,  // { state, snapshotDataUrl, img }
 };
+
+/* ==================== Draft-Speicher (behaelt KREVI & Lumi beim Wechseln + Reload) ==================== */
+const DRAFTS_KEY = 'krevio_studio_drafts_v1';
+const drafts = { krevi: null, lumi: null };
+
+function serializeCharState() {
+  return {
+    presetId: state.presetId,
+    body: state.body,
+    kurz: state.kurz,
+    hair: state.hair,
+    savedHairBeforeForce: state.savedHairBeforeForce,
+    top: state.top,
+    emblem: state.emblem,
+    extras: [...state.extras],
+    colors: { ...state.colors },
+  };
+}
+
+function saveActiveDraft() {
+  if (!state.body) return;
+  drafts[state.body] = serializeCharState();
+  try {
+    localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
+  } catch {}
+}
+
+function loadSavedDrafts() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DRAFTS_KEY) || '{}');
+    if (raw && raw.krevi) drafts.krevi = raw.krevi;
+    if (raw && raw.lumi) drafts.lumi = raw.lumi;
+  } catch {}
+}
+
+function restoreDraftOrPreset(bodyId, fallbackPresetId) {
+  const saved = drafts[bodyId];
+  if (!saved) {
+    applyPreset(fallbackPresetId);
+    return;
+  }
+  const bodyChanged = state.body !== bodyId;
+  state.presetId = saved.presetId ?? null;
+  state.body = bodyId;
+  state.kurz = !!saved.kurz;
+  state.hair = saved.hair || (bodyId === 'lumi' ? 'dutt' : 'strubbel');
+  state.savedHairBeforeForce = saved.savedHairBeforeForce || null;
+  state.top = saved.top || 'clean';
+  state.emblem = saved.emblem || 'none';
+  state.extras = new Set(saved.extras || []);
+  state.colors = { ...state.colors, ...(saved.colors || {}) };
+  if (bodyChanged) setCameraPreset(state.camPreset);
+  renderUI();
+  rebuildCharacter();
+}
 
 /* ==================== Three.js Scene Setup ==================== */
 const canvas = document.getElementById('sceneCanvas');
@@ -303,6 +358,7 @@ function applyColors() {
 
   // Kontaktschatten an Figur-Groesse anpassen
   aoPlane.scale.setScalar(state.body === 'lumi' ? 0.65 : 1.0);
+  saveActiveDraft();
 }
 
 async function rebuildCharacter() {
@@ -361,6 +417,7 @@ async function rebuildCharacter() {
   }
 
   applyColors();
+  saveActiveDraft();
   document.getElementById('loadingOverlay').classList.add('hidden');
   document.getElementById('charPill').textContent = `${bodyMeta.label} · ${bodyMeta.sub}`;
 }
@@ -502,8 +559,9 @@ function renderUI() {
   bodyGrid.querySelectorAll('.body-card').forEach((btn) => {
     btn.onclick = () => {
       if (state.body === btn.dataset.body) return;
-      const defaultPreset = btn.dataset.body === 'lumi' ? 'lumi_classic' : 'krevi_street_shonen';
-      applyPreset(defaultPreset);
+      saveActiveDraft();
+      const fallback = btn.dataset.body === 'lumi' ? 'lumi_classic' : 'krevi_street_shonen';
+      restoreDraftOrPreset(btn.dataset.body, fallback);
     };
   });
 
@@ -770,7 +828,7 @@ function generatePythonKitCode() {
 }
 
 /* ==================== Kinder-Jury Modus ==================== */
-function setMode(mode) {
+function setMode(mode, fromInit = false) {
   state.mode = mode;
   document.getElementById('btnModeStudio').classList.toggle('active', mode === 'studio');
   document.getElementById('btnModeJury').classList.toggle('active', mode === 'jury');
@@ -782,10 +840,23 @@ function setMode(mode) {
     : '3D Baukasten direkt aus dem Blender-Kit';
 
   if (mode === 'jury') {
-    startJuryStep(1);
+    if (!fromInit) saveActiveDraft();
+    startJuryStep(state.body === 'lumi' && juryResult.krevi ? 2 : 1);
   } else {
+    document.getElementById('juryModal').classList.add('hidden');
     renderUI();
   }
+}
+
+function captureCurrentForJury(slot, onDone) {
+  saveActiveDraft();
+  const dataUrl = captureCleanSnapshot('hero');
+  const img = new Image();
+  img.onload = () => {
+    juryResult[slot] = { state: snapshotCurrentStateClone(), dataUrl, img };
+    if (onDone) onDone();
+  };
+  img.src = dataUrl;
 }
 
 function startJuryStep(step) {
@@ -795,20 +866,23 @@ function startJuryStep(step) {
   const p3 = document.getElementById('juryPill3');
   const hint = document.getElementById('juryHint');
   const btn = document.getElementById('btnJuryNext');
+  const backBtn = document.getElementById('btnJuryBack');
 
   p1.className = 'jury-pill' + (step === 1 ? ' active' : ' done');
-  p2.className = 'jury-pill' + (step === 2 ? ' active' : step > 2 ? ' done' : '');
+  p2.className = 'jury-pill' + (step === 2 ? ' active' : (step > 2 || juryResult.lumi) ? ' done' : '');
   p3.className = 'jury-pill' + (step === 3 ? ' active' : '');
+  backBtn.classList.toggle('hidden', step !== 2);
 
   if (step === 1) {
+    document.getElementById('juryModal').classList.add('hidden');
     hint.textContent = 'Schritt 1: Bau dir deinen coolsten KREVI zusammen!';
     btn.textContent = 'KREVI fertig → Weiter zu Lumi';
-    if (state.body !== 'krevi') applyPreset('krevi_street_shonen');
-    else renderUI();
+    restoreDraftOrPreset('krevi', 'krevi_street_shonen');
   } else if (step === 2) {
+    document.getElementById('juryModal').classList.add('hidden');
     hint.textContent = 'Schritt 2: Jetzt bau deine coolste kleine Schwester (Lumi)!';
     btn.textContent = 'Lumi fertig → Jury-Karte zeigen';
-    applyPreset('lumi_akademie');
+    restoreDraftOrPreset('lumi', 'lumi_akademie');
   } else if (step === 3) {
     openJuryModal();
   }
@@ -1035,21 +1109,55 @@ function wireEvents() {
     URL.revokeObjectURL(url);
   };
 
-  // Jury flow
+  // Jury flow (mit Zurueck-Navigation & automatischem Zwischenspeichern!)
   document.getElementById('btnJuryNext').onclick = () => {
-    const dataUrl = captureCleanSnapshot('hero');
-    const img = new Image();
-    img.onload = () => {
-      if (state.juryStep === 1) {
-        juryResult.krevi = { state: snapshotCurrentStateClone(), dataUrl, img };
-        startJuryStep(2);
-      } else if (state.juryStep === 2) {
-        juryResult.lumi = { state: snapshotCurrentStateClone(), dataUrl, img };
-        startJuryStep(3);
-      }
-    };
-    img.src = dataUrl;
+    if (state.juryStep === 1) {
+      captureCurrentForJury('krevi', () => startJuryStep(2));
+    } else if (state.juryStep === 2) {
+      captureCurrentForJury('lumi', () => startJuryStep(3));
+    }
   };
+
+  document.getElementById('btnJuryBack').onclick = () => {
+    captureCurrentForJury('lumi', () => startJuryStep(1));
+  };
+
+  document.getElementById('juryPill1').onclick = () => {
+    if (state.juryStep === 1) return;
+    if (state.body === 'lumi') captureCurrentForJury('lumi', () => startJuryStep(1));
+    else startJuryStep(1);
+  };
+
+  document.getElementById('juryPill2').onclick = () => {
+    if (state.juryStep === 2) return;
+    if (state.body === 'krevi') captureCurrentForJury('krevi', () => startJuryStep(2));
+    else startJuryStep(2);
+  };
+
+  document.getElementById('juryPill3').onclick = () => {
+    if (state.body === 'krevi') {
+      captureCurrentForJury('krevi', () => {
+        if (!juryResult.lumi) {
+          showToast('Erst noch kurz Lumi anschauen oder fertig machen!');
+          startJuryStep(2);
+        } else {
+          startJuryStep(3);
+        }
+      });
+    } else {
+      captureCurrentForJury('lumi', () => {
+        if (!juryResult.krevi) {
+          showToast('Erst noch kurz KREVI fertig machen!');
+          startJuryStep(1);
+        } else {
+          startJuryStep(3);
+        }
+      });
+    }
+  };
+
+  document.getElementById('btnEditKreviFromModal').onclick = () => startJuryStep(1);
+  document.getElementById('btnEditLumiFromModal').onclick = () => startJuryStep(2);
 
   document.getElementById('juryNameInput').oninput = renderJuryCardCanvas;
   document.getElementById('juryIdeaInput').oninput = renderJuryCardCanvas;
@@ -1072,6 +1180,11 @@ function wireEvents() {
 
   document.getElementById('btnNextKid').onclick = () => {
     saveCurrentVoteLocally();
+    drafts.krevi = null;
+    drafts.lumi = null;
+    juryResult.krevi = null;
+    juryResult.lumi = null;
+    try { localStorage.removeItem(DRAFTS_KEY); } catch {}
     document.getElementById('juryNameInput').value = '';
     document.getElementById('juryIdeaInput').value = '';
     document.getElementById('juryModal').classList.add('hidden');
@@ -1105,8 +1218,9 @@ async function init() {
 
   setMood('studio');
   setCameraPreset('hero', true);
-  applyPreset('krevi_street_shonen');
-  if (startJury) setMode('jury');
+  loadSavedDrafts();
+  if (startJury) setMode('jury', true);
+  else restoreDraftOrPreset('krevi', 'krevi_street_shonen');
 
   animate();
 }

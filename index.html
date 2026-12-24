@@ -38,14 +38,15 @@
   <!-- Gefuehrter Banner im Kinder-Jury-Modus -->
   <div class="jury-banner hidden" id="juryBanner">
     <div class="jury-steps">
-      <span class="jury-pill active" id="juryPill1">1. KREVI bauen</span>
+      <button class="jury-pill active" id="juryPill1" type="button">1. KREVI bauen</button>
       <span class="jury-arrow">→</span>
-      <span class="jury-pill" id="juryPill2">2. Lumi bauen</span>
+      <button class="jury-pill" id="juryPill2" type="button">2. Lumi bauen</button>
       <span class="jury-arrow">→</span>
-      <span class="jury-pill" id="juryPill3">3. Abschicken</span>
+      <button class="jury-pill" id="juryPill3" type="button">3. Abschicken</button>
     </div>
     <div class="jury-banner-right">
       <span class="jury-hint" id="juryHint">Bau dir deinen coolsten KREVI zusammen!</span>
+      <button class="icon-btn hidden" id="btnJuryBack" type="button">← Zurück zu KREVI</button>
       <button class="primary-btn jury-next-btn" id="btnJuryNext" type="button">KREVI fertig → Weiter zu Lumi</button>
     </div>
   </div>
@@ -224,6 +225,8 @@
       <div class="modal-actions jury-actions">
         <button class="primary-btn" id="btnDownloadJuryCard" type="button">Jury-Karte als Bild speichern</button>
         <button class="wa-btn" id="btnShareWhatsApp" type="button">Per WhatsApp schicken</button>
+        <button class="icon-btn" id="btnEditKreviFromModal" type="button">← KREVI ändern</button>
+        <button class="icon-btn" id="btnEditLumiFromModal" type="button">← Lumi ändern</button>
         <button class="icon-btn" id="btnNextKid" type="button">Nächstes Kind ist dran</button>
         <button class="link-btn" id="btnCopyJuryText" type="button" style="margin-left:auto">Text kopieren</button>
       </div>
