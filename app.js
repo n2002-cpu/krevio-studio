@@ -35,11 +35,16 @@ const COLOR_FIELDS = [
 ];
 
 const EXCLUSIVE_GROUPS = [
+  ['stirnband', 'zauberhut', 'helm'],
+  ['helm', 'brille', 'maske'],
   ['umhang', 'halbumhang'],
+  ['schal', 'pelzkragen'],
+  ['fliegerbrille', 'kragenschleife'],
   ['guertel', 'guertel_tasche'],
   ['schulter_links', 'schulter_beide'],
-  ['zauberhut', 'helm'],
 ];
+
+const HAIR_FORCE_PRIORITY = { glatze: 3, hut_kurz: 2, strubbel_band: 1 };
 
 /* ==================== State ==================== */
 let catalog = null;
@@ -220,10 +225,18 @@ async function loadGlb(url) {
 }
 
 function effectiveHairId() {
+  let forced = null;
+  let bestPrio = -1;
   for (const ex of catalog.extras) {
-    if (state.extras.has(ex.id) && ex.forcesHair) return ex.forcesHair;
+    if (state.extras.has(ex.id) && ex.forcesHair) {
+      const p = HAIR_FORCE_PRIORITY[ex.forcesHair] || 0;
+      if (p > bestPrio) {
+        bestPrio = p;
+        forced = ex.forcesHair;
+      }
+    }
   }
-  return state.hair;
+  return forced || state.hair;
 }
 
 function hairFileFor(hairId) {
