@@ -1,0 +1,755 @@
+{
+  "version": 1,
+  "bodies": [
+    {
+      "id": "krevi",
+      "label": "KREVI",
+      "sub": "Protagonist",
+      "lang": "assets/body_krevi_lang.glb",
+      "kurz": "assets/body_krevi_kurz.glb",
+      "camY": 2.65,
+      "camDist": 13.6
+    },
+    {
+      "id": "lumi",
+      "label": "Lumi",
+      "sub": "Kleine Schwester",
+      "lang": "assets/body_lumi_lang.glb",
+      "kurz": "assets/body_lumi_kurz.glb",
+      "camY": 1.75,
+      "camDist": 9.4
+    }
+  ],
+  "hairs": [
+    {
+      "id": "strubbel",
+      "label": "Strubbel",
+      "file": "assets/hair_strubbel.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "strubbel"
+    },
+    {
+      "id": "strubbel_band",
+      "label": "Strubbel (Band)",
+      "file": "assets/hair_strubbel_band.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "strubbel_band"
+    },
+    {
+      "id": "kraft",
+      "label": "Power-Spikes",
+      "file": "assets/hair_kraft.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "kraft"
+    },
+    {
+      "id": "tolle",
+      "label": "Rivalen-Welle",
+      "file": "assets/hair_tolle.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "tolle"
+    },
+    {
+      "id": "dutt",
+      "label": "Dutt (Lumi)",
+      "file": "assets/hair_dutt.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "dutt"
+    },
+    {
+      "id": "hochzopf",
+      "label": "Hoher Zopf",
+      "file": "assets/hair_hochzopf.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "hochzopf"
+    },
+    {
+      "id": "zopf",
+      "label": "Zopf",
+      "file": "assets/hair_zopf.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "zopf"
+    },
+    {
+      "id": "lang",
+      "label": "Lang",
+      "file": "assets/hair_lang.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "lang"
+    },
+    {
+      "id": "kurz",
+      "label": "Kurz",
+      "file": "assets/hair_kurz.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "kurz"
+    },
+    {
+      "id": "locken",
+      "label": "Locken",
+      "file": "assets/hair_locken.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "locken"
+    },
+    {
+      "id": "cap_haar",
+      "label": "Cap vorn",
+      "file": "assets/hair_cap_haar.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "cap_haar"
+    },
+    {
+      "id": "cap_rueck",
+      "label": "Cap hinten",
+      "file": "assets/hair_cap_rueck.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "cap_rueck"
+    },
+    {
+      "id": "muetze",
+      "label": "Mütze",
+      "file": "assets/hair_muetze.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "muetze"
+    },
+    {
+      "id": "strohhut",
+      "label": "Strohhut",
+      "file": "assets/hair_strohhut.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "strohhut"
+    },
+    {
+      "id": "glatze",
+      "label": "Ohne / Helm",
+      "file": null,
+      "anchor": "ANCHOR_kopf",
+      "kit": "glatze"
+    }
+  ],
+  "tops": [
+    {
+      "id": "hoodie",
+      "label": "Hoodie",
+      "file": "assets/top_hoodie_kapuze.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "kapuze": true,
+        "schnuere": true
+      }
+    },
+    {
+      "id": "clean",
+      "label": "Shirt / Pulli",
+      "file": null,
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "kapuze": false
+      }
+    },
+    {
+      "id": "jacke",
+      "label": "Offene Jacke",
+      "file": "assets/top_offene_jacke.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "jacke": true
+      }
+    },
+    {
+      "id": "haori",
+      "label": "Anime-Haori",
+      "file": "assets/top_haori.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "teil": "haori"
+      }
+    },
+    {
+      "id": "wickel_gi",
+      "label": "Kampf-Gi + Obi",
+      "file": "assets/top_wickel_gi.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "teil": "wickel_gi"
+      }
+    },
+    {
+      "id": "stehkragen",
+      "label": "Anime-Uniform",
+      "file": "assets/top_stehkragen.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "teil": "stehkragen"
+      }
+    },
+    {
+      "id": "streifen",
+      "label": "Streifen-Shirt",
+      "file": "assets/top_streifen.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "streifen": true
+      }
+    },
+    {
+      "id": "latz",
+      "label": "Latzhose",
+      "file": "assets/top_latz.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "latz": true
+      }
+    },
+    {
+      "id": "schuerze",
+      "label": "Schürze",
+      "file": "assets/top_schuerze.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "schuerze": true
+      }
+    },
+    {
+      "id": "rock",
+      "label": "Rock / Kleid",
+      "file": "assets/top_rock.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "rock": true
+      }
+    },
+    {
+      "id": "brustpanzer",
+      "label": "Brustpanzer",
+      "file": "assets/top_brustpanzer.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": {
+        "teil": "brustpanzer"
+      }
+    }
+  ],
+  "emblems": [
+    {
+      "id": "none",
+      "label": "Keins",
+      "file": null,
+      "anchor": "ANCHOR_rumpf"
+    },
+    {
+      "id": "k_print",
+      "label": "K-Zeichen",
+      "file": "assets/top_abzeichen_k.glb",
+      "anchor": "ANCHOR_rumpf"
+    },
+    {
+      "id": "k_wappen",
+      "label": "K-Wappen",
+      "file": "assets/top_wappen_k.glb",
+      "anchor": "ANCHOR_rumpf"
+    }
+  ],
+  "extras": [
+    {
+      "id": "schal",
+      "label": "Anime-Schal",
+      "cat": "Hals & Umhang",
+      "file": "assets/acc_schal.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "schal"
+    },
+    {
+      "id": "umhang",
+      "label": "Helden-Umhang",
+      "cat": "Hals & Umhang",
+      "file": "assets/acc_umhang.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "umhang"
+    },
+    {
+      "id": "halbumhang",
+      "label": "Halbumhang",
+      "cat": "Hals & Umhang",
+      "file": "assets/acc_halbumhang.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "halbumhang"
+    },
+    {
+      "id": "pelzkragen",
+      "label": "Fellkragen",
+      "cat": "Hals & Umhang",
+      "file": "assets/acc_pelzkragen.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "pelzkragen"
+    },
+    {
+      "id": "fliegerbrille",
+      "label": "Fliegerbrille",
+      "cat": "Hals & Umhang",
+      "file": "assets/acc_fliegerbrille.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "fliegerbrille"
+    },
+    {
+      "id": "kragenschleife",
+      "label": "Kragenschleife",
+      "cat": "Hals & Umhang",
+      "file": "assets/acc_kragenschleife.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "kragenschleife"
+    },
+    {
+      "id": "schaerpe",
+      "label": "Schärpe",
+      "cat": "Gürtel & Rüstung",
+      "file": "assets/acc_schaerpe.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "schaerpe"
+    },
+    {
+      "id": "guertel",
+      "label": "Gürtel",
+      "cat": "Gürtel & Rüstung",
+      "file": "assets/acc_guertel.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "guertel"
+    },
+    {
+      "id": "guertel_tasche",
+      "label": "Gürteltasche",
+      "cat": "Gürtel & Rüstung",
+      "file": "assets/acc_guertel_tasche.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "guertel_tasche"
+    },
+    {
+      "id": "schulter_links",
+      "label": "Schulter links",
+      "cat": "Gürtel & Rüstung",
+      "file": "assets/acc_schulter_links.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "schulter_links"
+    },
+    {
+      "id": "schulter_beide",
+      "label": "Beide Schultern",
+      "cat": "Gürtel & Rüstung",
+      "file": "assets/acc_schulter_beide.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "schulter_beide"
+    },
+    {
+      "id": "handschuhe",
+      "label": "Handschuhe",
+      "cat": "Hände & Füße",
+      "file": "assets/acc_handschuhe.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "handschuhe",
+      "colorsHands": true
+    },
+    {
+      "id": "stiefel",
+      "label": "Stiefel",
+      "cat": "Hände & Füße",
+      "files": {
+        "ANCHOR_wadeL": "assets/acc_stiefel_L.glb",
+        "ANCHOR_wadeR": "assets/acc_stiefel_R.glb"
+      },
+      "kit": "stiefel"
+    },
+    {
+      "id": "robe",
+      "label": "Lange Robe",
+      "cat": "Gürtel & Rüstung",
+      "file": "assets/acc_robe.glb",
+      "anchor": "ANCHOR_rumpf",
+      "kit": "robe"
+    },
+    {
+      "id": "stirnband",
+      "label": "Stirnband",
+      "cat": "Kopf & Gesicht",
+      "file": "assets/acc_stirnband.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "stirnband",
+      "forcesHair": "strubbel_band"
+    },
+    {
+      "id": "brille",
+      "label": "Brille",
+      "cat": "Kopf & Gesicht",
+      "file": "assets/acc_brille.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "brille"
+    },
+    {
+      "id": "maske",
+      "label": "Augenmaske",
+      "cat": "Kopf & Gesicht",
+      "file": "assets/acc_maske.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "maske"
+    },
+    {
+      "id": "zauberhut",
+      "label": "Zauberhut",
+      "cat": "Kopf & Gesicht",
+      "file": "assets/acc_zauberhut.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "zauberhut",
+      "forcesHair": "hut_kurz"
+    },
+    {
+      "id": "helm",
+      "label": "Ritterhelm",
+      "cat": "Kopf & Gesicht",
+      "file": "assets/acc_helm.glb",
+      "anchor": "ANCHOR_kopf",
+      "kit": "helm",
+      "forcesHair": "glatze"
+    }
+  ],
+  "extraHairs": {
+    "hut_kurz": "assets/hair_hut_kurz.glb",
+    "hut_lang": "assets/hair_hut_lang.glb"
+  },
+  "presets": [
+    {
+      "id": "krevi_classic",
+      "label": "KREVI Original",
+      "body": "krevi",
+      "kurz": false,
+      "hair": "strubbel",
+      "top": "hoodie",
+      "emblem": "k_print",
+      "extras": [],
+      "colors": {
+        "haut": "#E6A578",
+        "haar": "#4B2816",
+        "hemd": "#DE2B33",
+        "aermel": "#DE2B33",
+        "jacke": "#DE2B33",
+        "saum": "#FFC72C",
+        "hose": "#2B3E6E",
+        "bund": "#B51D28",
+        "schuh": "#FAFAFA",
+        "streif": "#DE2B33",
+        "akzent": "#FFC72C",
+        "extra1": "#FFC72C",
+        "extra2": "#26345C"
+      }
+    },
+    {
+      "id": "krevi_street_shonen",
+      "label": "Street-Shonen",
+      "body": "krevi",
+      "kurz": false,
+      "hair": "strubbel",
+      "top": "jacke",
+      "emblem": "k_print",
+      "extras": [
+        "schal",
+        "guertel_tasche",
+        "handschuhe"
+      ],
+      "colors": {
+        "haut": "#E6A578",
+        "haar": "#4B2816",
+        "hemd": "#222530",
+        "aermel": "#DE2B33",
+        "jacke": "#DE2B33",
+        "saum": "#FFC72C",
+        "hose": "#26345C",
+        "bund": "#1B2233",
+        "schuh": "#FAFAFA",
+        "streif": "#DE2B33",
+        "akzent": "#FFC72C",
+        "extra1": "#FFC72C",
+        "extra2": "#26345C"
+      }
+    },
+    {
+      "id": "krevi_haori",
+      "label": "Haori-Kämpfer",
+      "body": "krevi",
+      "kurz": false,
+      "hair": "strubbel",
+      "top": "haori",
+      "emblem": "k_print",
+      "extras": [
+        "guertel",
+        "stiefel"
+      ],
+      "colors": {
+        "haut": "#E6A578",
+        "haar": "#4B2816",
+        "hemd": "#1E2538",
+        "aermel": "#DE2B33",
+        "jacke": "#DE2B33",
+        "saum": "#FFC72C",
+        "hose": "#1E2538",
+        "bund": "#FAFAFA",
+        "schuh": "#23232B",
+        "streif": "#FFC72C",
+        "akzent": "#FFC72C",
+        "extra1": "#DE2B33",
+        "extra2": "#23232B"
+      }
+    },
+    {
+      "id": "krevi_gi",
+      "label": "Solar-Kämpfer (Gi)",
+      "body": "krevi",
+      "kurz": true,
+      "hair": "strubbel_band",
+      "top": "wickel_gi",
+      "emblem": "none",
+      "extras": [
+        "stirnband",
+        "stiefel"
+      ],
+      "colors": {
+        "haut": "#E6A578",
+        "haar": "#4B2816",
+        "hemd": "#2D4BA6",
+        "aermel": "#1E2A4A",
+        "jacke": "#1E2A4A",
+        "saum": "#FAFAFA",
+        "hose": "#243B82",
+        "bund": "#F5B727",
+        "schuh": "#FAFAFA",
+        "streif": "#F5B727",
+        "akzent": "#F5B727",
+        "extra1": "#DE2B33",
+        "extra2": "#243B82"
+      }
+    },
+    {
+      "id": "krevi_flieger",
+      "label": "Himmels-Flieger",
+      "body": "krevi",
+      "kurz": false,
+      "hair": "strubbel",
+      "top": "jacke",
+      "emblem": "none",
+      "extras": [
+        "pelzkragen",
+        "fliegerbrille",
+        "guertel_tasche",
+        "stiefel"
+      ],
+      "colors": {
+        "haut": "#E6A578",
+        "haar": "#4B2816",
+        "hemd": "#F4EFE4",
+        "aermel": "#4B97D8",
+        "jacke": "#4B97D8",
+        "saum": "#F4EFE4",
+        "hose": "#26345C",
+        "bund": "#7A4C2A",
+        "schuh": "#8A5A3C",
+        "streif": "#FFC72C",
+        "akzent": "#FFC72C",
+        "extra1": "#F6EEDC",
+        "extra2": "#7A4C2A"
+      }
+    },
+    {
+      "id": "krevi_uniform",
+      "label": "Anime-Uniform",
+      "body": "krevi",
+      "kurz": false,
+      "hair": "tolle",
+      "top": "stehkragen",
+      "emblem": "k_print",
+      "extras": [
+        "halbumhang",
+        "schulter_links"
+      ],
+      "colors": {
+        "haut": "#E6A578",
+        "haar": "#242B3D",
+        "hemd": "#242B3D",
+        "aermel": "#191E2B",
+        "jacke": "#DE2B33",
+        "saum": "#38D9C0",
+        "hose": "#191E2B",
+        "bund": "#38D9C0",
+        "schuh": "#242B3D",
+        "streif": "#38D9C0",
+        "akzent": "#38D9C0",
+        "extra1": "#38D9C0",
+        "extra2": "#242B3D"
+      }
+    },
+    {
+      "id": "krevi_held",
+      "label": "KREVI Held",
+      "body": "krevi",
+      "kurz": false,
+      "hair": "kraft",
+      "top": "clean",
+      "emblem": "k_wappen",
+      "extras": [
+        "umhang",
+        "schulter_beide",
+        "handschuhe",
+        "stiefel",
+        "guertel"
+      ],
+      "colors": {
+        "haut": "#E6A578",
+        "haar": "#4B2816",
+        "hemd": "#DE2B33",
+        "aermel": "#DE2B33",
+        "jacke": "#DE2B33",
+        "saum": "#FFC72C",
+        "hose": "#1D2A4F",
+        "bund": "#1D2A4F",
+        "schuh": "#DE2B33",
+        "streif": "#FFC72C",
+        "akzent": "#FFC72C",
+        "extra1": "#DE2B33",
+        "extra2": "#1D2A4F"
+      }
+    },
+    {
+      "id": "lumi_classic",
+      "label": "Lumi Original",
+      "body": "lumi",
+      "kurz": false,
+      "hair": "dutt",
+      "top": "schuerze",
+      "emblem": "none",
+      "extras": [],
+      "colors": {
+        "haut": "#F3C6A0",
+        "haar": "#4D2B18",
+        "hemd": "#2FBFAE",
+        "aermel": "#2FBFAE",
+        "jacke": "#F6C330",
+        "saum": "#FFF6E6",
+        "hose": "#F6C330",
+        "bund": "#E5A91E",
+        "schuh": "#FFFFFF",
+        "streif": "#2FBFAE",
+        "akzent": "#FF7FB0",
+        "extra1": "#FF7FB0",
+        "extra2": "#2FBFAE"
+      }
+    },
+    {
+      "id": "lumi_akademie",
+      "label": "Sternen-Akademie",
+      "body": "lumi",
+      "kurz": false,
+      "hair": "dutt",
+      "top": "rock",
+      "emblem": "none",
+      "extras": [
+        "kragenschleife"
+      ],
+      "colors": {
+        "haut": "#F3C6A0",
+        "haar": "#4B2816",
+        "hemd": "#2E3B66",
+        "aermel": "#F4EFE4",
+        "jacke": "#A78BFA",
+        "saum": "#FFC72C",
+        "hose": "#2E3B66",
+        "bund": "#2E3B66",
+        "schuh": "#2A2A33",
+        "streif": "#A78BFA",
+        "akzent": "#FFC72C",
+        "extra1": "#FFC72C",
+        "extra2": "#2E3B66"
+      }
+    },
+    {
+      "id": "lumi_haori",
+      "label": "Mini-Haori",
+      "body": "lumi",
+      "kurz": false,
+      "hair": "dutt",
+      "top": "haori",
+      "emblem": "none",
+      "extras": [
+        "kragenschleife",
+        "stiefel"
+      ],
+      "colors": {
+        "haut": "#F3C6A0",
+        "haar": "#4B2816",
+        "hemd": "#1E6F78",
+        "aermel": "#F5989D",
+        "jacke": "#F5989D",
+        "saum": "#F6D365",
+        "hose": "#1E6F78",
+        "bund": "#F6D365",
+        "schuh": "#2A2A33",
+        "streif": "#F5989D",
+        "akzent": "#F6D365",
+        "extra1": "#F6D365",
+        "extra2": "#2A2A33"
+      }
+    },
+    {
+      "id": "lumi_entdeckerin",
+      "label": "Gilden-Entdeckerin",
+      "body": "lumi",
+      "kurz": false,
+      "hair": "dutt",
+      "top": "schuerze",
+      "emblem": "none",
+      "extras": [
+        "schal",
+        "guertel_tasche",
+        "stiefel"
+      ],
+      "colors": {
+        "haut": "#F3C6A0",
+        "haar": "#4B2816",
+        "hemd": "#2FBFAE",
+        "aermel": "#2FBFAE",
+        "jacke": "#F4EFE4",
+        "saum": "#FF7A59",
+        "hose": "#2A3548",
+        "bund": "#2FBFAE",
+        "schuh": "#FF7A59",
+        "streif": "#F4EFE4",
+        "akzent": "#FF7A59",
+        "extra1": "#FF7A59",
+        "extra2": "#7A4C2A"
+      }
+    },
+    {
+      "id": "lumi_fliegerin",
+      "label": "Wolken-Fliegerin",
+      "body": "lumi",
+      "kurz": false,
+      "hair": "hochzopf",
+      "top": "streifen",
+      "emblem": "none",
+      "extras": [
+        "fliegerbrille",
+        "schal",
+        "stiefel"
+      ],
+      "colors": {
+        "haut": "#F3C6A0",
+        "haar": "#4B2816",
+        "hemd": "#7FA6EE",
+        "aermel": "#F4EFE4",
+        "jacke": "#F4EFE4",
+        "saum": "#FF6B5B",
+        "hose": "#2B3E6E",
+        "bund": "#7FA6EE",
+        "schuh": "#FAFAFA",
+        "streif": "#7FA6EE",
+        "akzent": "#FFC72C",
+        "extra1": "#FF6B5B",
+        "extra2": "#7FA6EE"
+      }
+    }
+  ]
+}

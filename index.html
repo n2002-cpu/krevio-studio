@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KREVIO 3D Character Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23de2b33'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='%23f5b727'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">K</div>
+      <div>
+        <h1>KREVIO Character Studio</h1>
+        <span class="brand-sub" id="modeSubtitle">3D Baukasten direkt aus dem Blender-Kit</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="mode-switch" role="tablist" aria-label="Modus">
+        <button class="mode-btn active" id="btnModeStudio" type="button">Studio</button>
+        <button class="mode-btn" id="btnModeJury" type="button">Kinder-Jury</button>
+      </div>
+      <button class="icon-btn studio-only" id="btnRandom" type="button" title="Zufälliger Look">Zufall</button>
+      <button class="icon-btn studio-only" id="btnSnapshot" type="button" title="Hochauflösendes Bild speichern">Foto</button>
+      <button class="primary-btn studio-only" id="btnCode" type="button">Kit-Code</button>
+    </div>
+  </header>
+
+  <!-- Gefuehrter Banner im Kinder-Jury-Modus -->
+  <div class="jury-banner hidden" id="juryBanner">
+    <div class="jury-steps">
+      <span class="jury-pill active" id="juryPill1">1. KREVI bauen</span>
+      <span class="jury-arrow">→</span>
+      <span class="jury-pill" id="juryPill2">2. Lumi bauen</span>
+      <span class="jury-arrow">→</span>
+      <span class="jury-pill" id="juryPill3">3. Abschicken</span>
+    </div>
+    <div class="jury-banner-right">
+      <span class="jury-hint" id="juryHint">Bau dir deinen coolsten KREVI zusammen!</span>
+      <button class="primary-btn jury-next-btn" id="btnJuryNext" type="button">KREVI fertig → Weiter zu Lumi</button>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- 3D Viewport -->
+    <section class="stage-wrap">
+      <div class="stage-canvas-box" id="stageBox">
+        <canvas id="sceneCanvas"></canvas>
+        <div class="loading-overlay" id="loadingOverlay">
+          <div class="spinner"></div>
+          <span>Lade 3D-Baukasten…</span>
+        </div>
+
+        <div class="stage-hud-top">
+          <div class="char-pill" id="charPill">KREVI · Protagonist</div>
+          <div class="mood-bar" aria-label="Lichtstimmung">
+            <button class="hud-chip active" data-mood="studio" type="button">Studio</button>
+            <button class="hud-chip" data-mood="tag" type="button">Tag</button>
+            <button class="hud-chip" data-mood="nacht" type="button">Action</button>
+          </div>
+        </div>
+
+        <div class="stage-hud-bottom">
+          <div class="cam-bar" aria-label="Kamera">
+            <button class="hud-chip active" data-cam="front" type="button">Vorne</button>
+            <button class="hud-chip" data-cam="hero" type="button">Held</button>
+            <button class="hud-chip" data-cam="side" type="button">Seite</button>
+            <button class="hud-chip" data-cam="back" type="button">Hinten</button>
+          </div>
+          <div class="stage-hint">Ziehen zum 360°-Drehen</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customizer Panel -->
+    <aside class="panel">
+      <nav class="tabs" id="panelTabs">
+        <button class="tab-btn active" data-tab="presets" type="button">Vorlagen</button>
+        <button class="tab-btn" data-tab="hair" type="button">Frisur</button>
+        <button class="tab-btn" data-tab="top" type="button">Outfit</button>
+        <button class="tab-btn" data-tab="extras" type="button">Extras</button>
+        <button class="tab-btn" data-tab="colors" type="button">Farben</button>
+      </nav>
+
+      <div class="panel-body">
+        <!-- TAB: Vorlagen & Figur -->
+        <div class="tab-pane active" id="tab-presets">
+          <div class="section-block studio-only" id="bodySwitchBlock">
+            <div class="section-head">
+              <h3>Figur</h3>
+              <label class="toggle-inline">
+                <input type="checkbox" id="chkKurz" />
+                <span>Kurze Ärmel</span>
+              </label>
+            </div>
+            <div class="body-grid" id="bodyGrid"></div>
+          </div>
+
+          <div class="section-block jury-only hidden">
+            <div class="section-head">
+              <h3>Ärmel</h3>
+              <label class="toggle-inline">
+                <input type="checkbox" id="chkKurzJury" />
+                <span>Kurze Ärmel</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <h3>Fertige Anime-Vorlagen</h3>
+              <span class="mini-note">Startpunkt zum Weiterbauen</span>
+            </div>
+            <div class="preset-grid" id="presetGrid"></div>
+          </div>
+        </div>
+
+        <!-- TAB: Frisur -->
+        <div class="tab-pane" id="tab-hair">
+          <div class="section-block">
+            <div class="section-head">
+              <h3>Frisur &amp; Kopf</h3>
+              <span class="mini-note" id="hairLockNote"></span>
+            </div>
+            <div class="choice-grid" id="hairGrid"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head"><h3>Haarfarbe</h3></div>
+            <div class="swatch-row" id="quickHairSwatches"></div>
+          </div>
+        </div>
+
+        <!-- TAB: Outfit / Oberteil -->
+        <div class="tab-pane" id="tab-top">
+          <div class="section-block">
+            <div class="section-head"><h3>Oberteil / Stil</h3></div>
+            <div class="choice-grid" id="topGrid"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head"><h3>Brust-Zeichen</h3></div>
+            <div class="choice-grid choice-grid-3" id="emblemGrid"></div>
+          </div>
+        </div>
+
+        <!-- TAB: Extras -->
+        <div class="tab-pane" id="tab-extras">
+          <div class="section-block">
+            <div class="section-head">
+              <h3>Mix &amp; Match Extras</h3>
+              <button class="link-btn" id="btnClearExtras" type="button">Alle aus</button>
+            </div>
+            <div id="extrasContainer"></div>
+          </div>
+        </div>
+
+        <!-- TAB: Farben -->
+        <div class="tab-pane" id="tab-colors">
+          <div class="section-block">
+            <div class="section-head"><h3>Anime-Farbpaletten (1 Klick)</h3></div>
+            <div class="palette-grid" id="paletteGrid"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head"><h3>Einzelne Farben anpassen</h3></div>
+            <div class="color-controls" id="colorControls"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal: Kit-Code Export (Studio-Modus) -->
+  <div class="modal-backdrop hidden" id="codeModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Kit-Code &amp; Agent-Briefing</h2>
+        <button class="close-btn" data-close="codeModal" type="button">✕</button>
+      </div>
+      <p class="modal-desc">Direkt kompatibel mit <code>garderobe.py</code> / <code>kostueme.py</code> — kopieren und im Kit nutzen oder als Vorlage an einen Agent schicken.</p>
+      <pre class="code-box" id="codeOutput"></pre>
+      <div class="modal-actions">
+        <button class="primary-btn" id="btnCopyCode" type="button">Code kopieren</button>
+        <button class="icon-btn" id="btnDownloadJson" type="button">JSON speichern</button>
+        <button class="icon-btn" data-close="codeModal" type="button">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Kinder-Jury Ergebnis & Abschicken -->
+  <div class="modal-backdrop hidden" id="juryModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h2>Deine Anime-Jury-Karte!</h2>
+        <button class="close-btn" data-close="juryModal" type="button">✕</button>
+      </div>
+      <p class="modal-desc">Mega cool! Trag kurz deinen Namen ein — dann kannst du deine Designer-Karte als Bild speichern oder direkt per WhatsApp an Lauren schicken.</p>
+
+      <div class="jury-form-row">
+        <label class="field">
+          <span>Dein Vorname oder Spitzname</span>
+          <input type="text" id="juryNameInput" placeholder="z. B. Lukas, Mia, Leo…" maxlength="32" />
+        </label>
+        <label class="field">
+          <span>Noch eine coole Idee? (freiwillig)</span>
+          <input type="text" id="juryIdeaInput" placeholder="z. B. Schwert auf dem Rücken, andere Farbe…" maxlength="120" />
+        </label>
+      </div>
+
+      <div class="jury-card-preview-wrap">
+        <canvas id="juryCardCanvas" width="1400" height="860"></canvas>
+      </div>
+
+      <div class="modal-actions jury-actions">
+        <button class="primary-btn" id="btnDownloadJuryCard" type="button">Jury-Karte als Bild speichern</button>
+        <button class="wa-btn" id="btnShareWhatsApp" type="button">Per WhatsApp schicken</button>
+        <button class="icon-btn" id="btnNextKid" type="button">Nächstes Kind ist dran</button>
+        <button class="link-btn" id="btnCopyJuryText" type="button" style="margin-left:auto">Text kopieren</button>
+      </div>
+
+      <div class="saved-entries hidden" id="savedEntriesBox">
+        <div class="saved-entries-head">
+          <strong id="savedEntriesTitle">Gesammelte Kinder-Stimmen auf diesem Gerät</strong>
+          <button class="link-btn" id="btnCopyAllVotes" type="button">Alle Stimmen kopieren</button>
+        </div>
+        <div id="savedEntriesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
