@@ -848,6 +848,11 @@ function setMode(mode, fromInit = false) {
   }
 }
 
+function setModeSwitchVisible(visible) {
+  const sw = document.querySelector('.mode-switch');
+  if (sw) sw.classList.toggle('hidden', !visible);
+}
+
 function captureCurrentForJury(slot, onDone) {
   saveActiveDraft();
   const dataUrl = captureCleanSnapshot('hero');
@@ -1203,6 +1208,24 @@ function wireEvents() {
     btn.onclick = () => document.getElementById(btn.dataset.close).classList.add('hidden');
   });
 
+  // Geheimer Entwickler-Shortcut: 5x schnell aufs rote K-Logo tippen schaltet Studio frei
+  let logoTaps = 0, logoTimer = null;
+  const badge = document.querySelector('.brand-badge');
+  if (badge) {
+    badge.style.cursor = 'pointer';
+    badge.onclick = () => {
+      logoTaps += 1;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => { logoTaps = 0; }, 1600);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        setModeSwitchVisible(true);
+        setMode('studio');
+        showToast('Studio-Modus freigeschaltet');
+      }
+    };
+  }
+
   window.addEventListener('resize', resizeRenderer);
 }
 
@@ -1214,13 +1237,24 @@ async function init() {
   catalog = await res.json();
 
   const params = new URLSearchParams(window.location.search);
-  const startJury = params.get('modus') === 'jury';
+  const modusParam = params.get('modus');
+  const isLocal = ['127.0.0.1', 'localhost', ''].includes(window.location.hostname);
 
+  // Gast-Standard fuer oeffentliche Links: 100 % gesperrter Kinder-Jury-Modus ohne Umschalter.
+  // Studio-Modus nur lokal (start.cmd) oder ueber deinen eigenen Link ?modus=studio.
+  const openStudio = modusParam === 'studio' || (isLocal && modusParam !== 'jury');
+  const allowSwitch = openStudio;
+
+  setModeSwitchVisible(allowSwitch);
   setMood('studio');
   setCameraPreset('hero', true);
   loadSavedDrafts();
-  if (startJury) setMode('jury', true);
-  else restoreDraftOrPreset('krevi', 'krevi_street_shonen');
+  if (!openStudio) {
+    setMode('jury', true);
+  } else {
+    setMode('studio', true);
+    restoreDraftOrPreset('krevi', 'krevi_street_shonen');
+  }
 
   animate();
 }
